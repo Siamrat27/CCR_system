@@ -147,7 +147,7 @@ export const Route = createFileRoute("/api/users/$id")({
         }
         // ... (Logic อื่นๆ) ...
         
-        await prisma.user.delete({ where: { id: targetUserId } });
+        await prisma.user.delete({ id: targetUserId });
         
         return new Response(JSON.stringify({ success: true }));
       },

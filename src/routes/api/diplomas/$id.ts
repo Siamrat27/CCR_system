@@ -210,7 +210,7 @@ export const Route = createFileRoute("/api/diplomas/$id")({
             );
           }
 
-          await prisma.diploma.delete({ where: { id: diploma.id } });
+          await prisma.diploma.delete({ id: diploma.id });
 
           return new Response(
             JSON.stringify({ success: true }),

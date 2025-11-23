@@ -26,7 +26,7 @@ export const Route = createFileRoute("/api/rounds/$id")({
       },
 
       DELETE: async ({ params }) => {
-        await prisma.round.delete({ where: { id: Number(params.id) } });
+        await prisma.round.delete({ id: Number(params.id) });
         return new Response(JSON.stringify({ success: true }), {
           headers: { "Content-Type": "application/json" },
         });
