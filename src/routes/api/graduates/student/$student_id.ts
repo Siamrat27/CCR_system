@@ -47,7 +47,7 @@ export const Route = createFileRoute("/api/graduates/student/$student_id")({
       DELETE: async ({ params }) => {
         try {
           await prisma.graduate.delete({
-            where: { student_id: params.student_id },
+            student_id: params.student_id,
           });
           return new Response(
             JSON.stringify({

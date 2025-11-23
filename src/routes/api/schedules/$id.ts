@@ -26,7 +26,7 @@ export const Route = createFileRoute("/api/schedules/$id")({
       },
 
       DELETE: async ({ params }) => {
-        await prisma.schedule.delete({ where: { id: Number(params.id) } });
+        await prisma.schedule.delete({ id: Number(params.id) });
         return new Response(JSON.stringify({ success: true }), {
           headers: { "Content-Type": "application/json" },
         });

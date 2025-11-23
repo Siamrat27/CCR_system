@@ -27,6 +27,8 @@ model Graduate {
 
   diplomas           Diploma[]
 
+  deleted_at         DateTime?
+
   @@index([student_id])
 }
 
@@ -56,6 +58,8 @@ model Diploma {
   faculty           Faculty?  @relation(fields: [faculty_code], references: [faculty_code], onDelete: SetNull, onUpdate: Cascade)
   groups            Group[]
 
+  deleted_at        DateTime?
+
   @@index([graduate_id])
   @@index([student_id])
   @@index([faculty_code])
@@ -76,6 +80,8 @@ model User {
 
   faculty                      Faculty? @relation(fields: [faculty_code], references: [faculty_code], onDelete: SetNull, onUpdate: Cascade)
 
+  deleted_at                   DateTime?
+
   @@index([faculty_code])
 }
 
@@ -89,6 +95,8 @@ model Group {
   diploma      Diploma? @relation(fields: [diploma_id], references: [id])
   attends      Attend[]
 
+  deleted_at   DateTime?
+
   @@index([faculty_code])
   @@index([diploma_id])
 }
@@ -100,6 +108,8 @@ model Round {
   round_type RoundType
   schedules  Schedule[]
 
+  deleted_at DateTime?
+
   @@index([round_code])
 }
 
@@ -109,6 +119,8 @@ model Schedule {
   round_id  Int
   round     Round    @relation(fields: [round_id], references: [id])
   attends   Attend[]
+
+  deleted_at         DateTime?
 
   @@index([round_id, date])
 }
@@ -123,6 +135,8 @@ model Attend {
   group       Group    @relation(fields: [group_id], references: [id])
   schedule    Schedule @relation(fields: [schedule_id], references: [id])
 
+  deleted_at           DateTime?
+
   @@unique([group_id, schedule_id]) // ไม่ให้ซ้ำในรอบเดียวกัน
 }
 
@@ -134,6 +148,8 @@ model Faculty {
   users    User[]
   groups   Group[]
   diplomas Diploma[]
+
+  deleted_at   DateTime?
 }
 
 enum RoundType {

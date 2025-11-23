@@ -1,11 +1,18 @@
-import { PrismaClient } from '@prisma/client'
+import { PrismaClientExtended } from './extensions/custom-prisma-client';
+
+const prismaClientSingleton = () => {
+  return new PrismaClientExtended();
+};
 
 declare global {
-  var __prisma: PrismaClient | undefined
+  var prismaGlobal: undefined | ReturnType<typeof prismaClientSingleton>;
 }
 
-export const prisma = globalThis.__prisma || new PrismaClient()
+const prismaBase = globalThis.prismaGlobal ?? prismaClientSingleton();
+
+// Export the extended client with soft delete
+export const prisma = prismaBase.client;
 
 if (process.env.NODE_ENV !== 'production') {
-  globalThis.__prisma = prisma
+  globalThis.prismaGlobal = prismaBase;
 }

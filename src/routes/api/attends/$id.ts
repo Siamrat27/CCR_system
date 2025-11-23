@@ -26,7 +26,7 @@ export const Route = createFileRoute("/api/attends/$id")({
       },
 
       DELETE: async ({ params }) => {
-        await prisma.attend.delete({ where: { id: Number(params.id) } });
+        await prisma.attend.delete({ id: Number(params.id) });
         return new Response(JSON.stringify({ success: true }), {
           headers: { "Content-Type": "application/json" },
         });
